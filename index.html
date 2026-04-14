@@ -7,9 +7,73 @@
     <meta name="description" content="Dr. Ramadevi A - Ph.D. in Astrology. Expert astrology consultancy for health, relationships, career, finance, and personal problems. 10+ years of experience helping families find solutions through Vedic astrology." />
     <meta name="keywords" content="astrology, vedic astrology, astrologer, birth chart, horoscope, marriage guidance, career counseling, health astrology, Dr. Ramadevi, Ph.D. astrology, India" />
     <title>Jyotish Seva by Dr. Ramadevi A | Vedic Astrology Consultancy</title>
+    <style>
+      /* Critical CSS for loading state */
+      html, body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        background: #0a0a0f;
+      }
+      #loading-root {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(135deg, #0a0a0f 0%, #12121f 50%, #0f1525 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 99999;
+        transition: opacity 0.4s ease, visibility 0.4s ease;
+      }
+      #loading-root.hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .loading-spinner {
+        width: 48px;
+        height: 48px;
+        border: 3px solid rgba(139, 92, 246, 0.2);
+        border-top-color: #8b5cf6;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      .loading-text {
+        margin-top: 16px;
+        color: rgba(255, 255, 255, 0.7);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 15px;
+        letter-spacing: 0.5px;
+      }
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+    </style>
   </head>
   <body>
+    <!-- Loading State -->
+    <div id="loading-root">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Loading Jyotish Seva...</div>
+    </div>
+
+    <!-- React Mount Point -->
     <div id="root"></div>
+
+    <!-- React Entry Point -->
     <script type="module" src="/src/main.tsx"></script>
+
+    <!-- Loading Timeout Handler -->
+    <script>
+      (function() {
+        window.__jyotishLoadTimeout = setTimeout(function() {
+          var loader = document.getElementById('loading-root');
+          if (loader && !loader.classList.contains('hidden')) {
+            loader.innerHTML = '<div style="text-align:center;padding:20px;"><div style="color:#ef4444;font-size:18px;margin-bottom:10px;">⚠️ Failed to load</div><div style="color:rgba(255,255,255,0.7);font-size:14px;">Please refresh the page or check your connection</div></div>';
+          }
+        }, 8000);
+      })();
+    </script>
   </body>
 </html>
