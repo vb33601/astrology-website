@@ -1,0 +1,16 @@
+[Unit]
+Description=Jyotish Seva Astrology Platform
+After=network.target
+
+[Service]
+Type=forking
+User=www-data
+WorkingDirectory=/path/to/jyotish-seva
+ExecStart=/usr/bin/pm2 start ecosystem.config.js
+ExecReload=/usr/bin/pm2 reload ecosystem.config.js
+ExecStop=/usr/bin/pm2 stop ecosystem.config.js
+Restart=always
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target
